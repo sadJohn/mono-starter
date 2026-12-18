@@ -112,9 +112,14 @@ mono-starter/
 - **国际化**：`i18next` + `react-i18next`
 - **动画与拖拽**：`motion`（原 Framer Motion）、`@dnd-kit/core`（拖拽排序与交互）
 - **数据可视化**：`recharts`
+- **长列表虚拟滚动（按需）**：`@tanstack/react-virtual`（长列表、聊天记录、日志等场景）
+- **实时通信客户端（按需）**：`socket.io-client`（对接后端 Socket.IO 网关）
 - **文件上传（按需）**：`react-dropzone`
 - **富文本编辑器（按需）**：`tiptap`（Headless 架构，无缝适配 Tailwind CSS）
-- **Markdown 渲染（按需，如 AI 对话/文档场景）**：`react-markdown` + `remark-gfm`
+- **AI 对话与流式输出（按需）**：`ai` + `@ai-sdk/react`（Vercel AI SDK 核心库与 React Hooks，对接流式接口）
+- **Markdown 渲染（按需）**：`streamdown`（AI 流式输出场景，处理未闭合 Markdown 语法；非流式/静态内容可用 `react-markdown` + `remark-gfm`）
+- **3D 渲染（按需）**：`@react-three/fiber` + `three`（React 声明式 Three.js 场景渲染）
+- **React 渲染性能调试（按需，仅开发环境）**：`react-scan`（重渲染可视化高亮）
 
 ### 2.3 后端技术栈 (`apps/server`)
 
@@ -124,7 +129,7 @@ mono-starter/
 - **配置注入**：启动时用 `zod` 校验 `process.env`，以 `@Global()` 的 `ConfigService` 注入使用；业务层禁止散读 `process.env`，不引入 `@nestjs/config`
 - **鉴权与会话认证**：`Better Auth`（通过自定义 Controller/Middleware 挂载 `auth.handler` 适配 NestJS；禁止手写 JWT 签发或引入 Passport 替代）
 - **数据库与 ORM**：`Drizzle ORM`（Schema 定义集中在 `packages/db`）
-- **缓存与消息队列**：`ioredis`（Redis 客户端）、`BullMQ`（异步任务、重试与延时队列）
+- **缓存与消息队列**：`ioredis`（Redis 客户端）、`@nestjs/bullmq`（基于 `bullmq` 的 Nest 官方适配器，异步任务、重试与延时队列）
 - **实时双向通信**：`Socket.IO`（`@nestjs/websockets` + `@nestjs/platform-socket.io`）
 - **接口文档（按需）**：`@nestjs/swagger` + `nestjs-zod` + `@scalar/nestjs-api-reference`（基于 Zod Schema 自动生成 OpenAPI 并使用 Scalar 渲染）
 - **结构化日志（按需）**：`nestjs-pino`（`pino` + `pino-http`，生产环境输出标准 JSON 日志）
@@ -138,6 +143,7 @@ mono-starter/
 - **Excel / CSV 导入导出**：`exceljs`（复杂报表生成）或 `papaparse`（轻量高性能 CSV 解析）
 - **二维码生成与解析**：`qrcode`（服务端/Canvas 生成）
 - **PDF 文档生成**：`puppeteer`（HTML 转复杂排版 PDF）或 `@react-pdf/renderer`（React 组件声明式生成 PDF）
+- **AI 文档解析（AI / 知识库场景）**：`unpdf`（PDF 文本提取）或 `mammoth`（docx 转文本）
 
 ---
 
